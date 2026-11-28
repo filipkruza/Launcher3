@@ -26,10 +26,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
       - name: Install Android SDK 37
         shell: bash
         run: |
-          (set +o pipefail; yes | sdkmanager --licenses > /dev/null)
           sdkmanager "platforms;android-37" "build-tools;37.0.0"
           printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
 
