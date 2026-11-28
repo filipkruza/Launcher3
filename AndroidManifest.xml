@@ -30,6 +30,7 @@
         android:protectionLevel="signature|privileged" />
 
     <application
+        android:name="com.android.launcher3.LauncherApplication"
         android:backupAgent="com.android.launcher3.LauncherBackupAgent"
         android:fullBackupOnly="true"
         android:fullBackupContent="@xml/backupscheme"
